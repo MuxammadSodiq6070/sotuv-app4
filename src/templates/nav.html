@@ -25,11 +25,27 @@
            href="{% url 'monitoring_page' %}"> <span class="material-symbols-outlined" {% if request.resolver_match.url_name == 'monitoring_page' %}style="font-variation-settings: 'FILL' 1"{% endif %}>bar_chart</span>
             <span class="text-[10px] font-bold">Hisobot</span>
         </a>
-        
-        <a class="flex flex-col items-center gap-1 {% if request.resolver_match.url_name == 'profile_page' %}text-primary{% else %}text-slate-400{% endif %}" 
+        <!-- Profile Button -->
+        <!-- <a class="flex flex-col items-center gap-1 {% if request.resolver_match.url_name == 'profile_page' %}text-primary{% else %}text-slate-400{% endif %}" 
            href="{% url 'profile_page' %}"> <span class="material-symbols-outlined" {% if request.resolver_match.url_name == 'profile_page' %}style="font-variation-settings: 'FILL' 1"{% endif %}>person</span>
             <span class="text-[10px] font-bold">Profil</span>
-        </a>
+        </a> -->
+
+        <!-- Profile Button Tez kunda -->
+         <div class="relative flex flex-col items-center gap-1 cursor-not-allowed">
+
+    <!-- Asosiy icon + text (disabled) -->
+    <div class="flex flex-col items-center gap-1 text-slate-400 opacity-60 blur-[1px]">
+        <span class="material-symbols-outlined">person</span>
+        <span class="text-[10px] font-bold">Profil</span>
+    </div>
+
+    <!-- Tez Kunda badge -->
+    <div class="absolute -top-2 px-2 py-[2px] bg-black/70 text-white text-[8px] font-bold rounded-full backdrop-blur-sm animate-pulse">
+        Tez Kunda
+    </div>
+
+</div>
 
     </div>
 </nav>

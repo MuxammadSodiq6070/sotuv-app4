@@ -175,7 +175,7 @@
                         <img alt="Samsung S24 Ultra"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                             data-alt="Modern sleek black smartphone lying on a clean dark surface with professional studio lighting and soft highlights"
-                            src="{{product.image.url}}" />
+                            src="{% if product.image %}{{ product.image.url }}{% else %}/static/images/no-image.png{% endif %}" />
                     </div>
                     <div class="flex-1 flex flex-col justify-between">
                         <div>

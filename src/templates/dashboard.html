@@ -45,8 +45,7 @@
 
 {% block content %}
 
-<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
-    <!-- Header / Status Bar Area -->
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col pb-24">    <!-- Header / Status Bar Area -->
     <header
         class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 pt-12 pb-4">
         <div class="flex items-center justify-between">
@@ -61,11 +60,12 @@
                     <p class="text-sm font-bold dark:text-white">Admin Paneli</p>
                 </div>
             </div>
-            <button class="relative p-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            <!-- Tez Kunda notifications -->
+            <!-- <button class="relative p-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                 <span class="material-symbols-outlined">notifications</span>
                 <span
                     class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-background-light dark:border-background-dark"></span>
-            </button>
+            </button> -->
         </div>
     </header>
     <div class="grid grid-cols-2 gap-3 mt-4">
@@ -135,61 +135,116 @@
             </div>
         </a>
         <!-- Users Card -->
-        <a class="group bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col items-center justify-center text-center gap-3 transition-all active:scale-95"
+        <!-- <a class="group bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col items-center justify-center text-center gap-3 transition-all active:scale-95"
             href="#">
             <div
                 class="size-14 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors">
                 <span class="material-symbols-outlined text-3xl">group</span>
             </div>
             <span class="text-sm font-bold dark:text-white">Xodimlar</span>
-        </a>
+        </a> -->
+
+
+        <!-- Tez Kunda users card -->
+        <div class="relative group cursor-not-allowed">
+
+            <!-- Blur qilingan karta -->
+            <div
+                class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col items-center justify-center text-center gap-3 transition-all blur-[2px] opacity-70">
+
+                <div class="size-14 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-3xl">group</span>
+                </div>
+
+                <span class="text-sm font-bold dark:text-white">Xodimlar</span>
+            </div>
+
+            <!-- Tez Kunda badge -->
+            <div class="absolute inset-0 flex items-center justify-center">
+                <span
+                    class="bg-black/70 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm animate-pulse">
+                    Tez Kunda
+                </span>
+            </div>
+
+        </div>
         <!-- Settings Card -->
-        <a class="group bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col items-center justify-center text-center gap-3 transition-all active:scale-95"
+        <!-- <a class="group bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col items-center justify-center text-center gap-3 transition-all active:scale-95"
             href="{% url 'profile_page' %}">
             <div
                 class="size-14 rounded-2xl bg-slate-500/10 text-slate-500 flex items-center justify-center group-hover:bg-slate-500 group-hover:text-white transition-colors">
                 <span class="material-symbols-outlined text-3xl">settings_suggest</span>
             </div>
             <span class="text-sm font-bold dark:text-white">Sozlamalar</span>
-        </a>
+        </a> -->
+
+
+
+        <!-- Tez Kunda Settings card -->
+        <div class="relative group cursor-not-allowed">
+
+            <!-- Blur + disable qilingan karta -->
+            <div
+                class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm flex flex-col items-center justify-center text-center gap-3 transition-all blur-[2px] opacity-70">
+
+                <div class="size-14 rounded-2xl bg-slate-500/10 text-slate-500 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-3xl">settings_suggest</span>
+                </div>
+
+                <span class="text-sm font-bold dark:text-white">Sozlamalar</span>
+            </div>
+
+            <!-- Overlay (Tez Kunda) -->
+            <div class="absolute inset-0 flex items-center justify-center">
+                <span class="bg-black/70 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                    Tez Kunda
+                </span>
+            </div>
+
+        </div>
+        <!--  -->
     </div>
     <!-- Recent Activity Mini Section -->
     <div class="mt-8">
-    <div class="flex items-center justify-between mb-4 px-2">
-        <h2 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
-            So'nggi harakatlar
-        </h2>
-        <a class="text-xs font-bold text-primary hover:underline" href="{% url 'monitoring_page' %}">Barchasi</a>
-    </div>
-    
-    <div class="space-y-3">
-        {% for activity in recent_activities %}
-        <div class="bg-white dark:bg-slate-800/30 p-4 rounded-xl border border-slate-100 dark:border-slate-700/50 flex items-center gap-4 transition-transform active:scale-[0.98]">
-            
-            <div class="size-10 rounded-lg {{ activity.bg_color }} {{ activity.text_color }} flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-xl">{{ activity.icon }}</span>
-            </div>
-            
-            <div class="flex-1 truncate">
-                <p class="text-sm font-bold truncate">{{ activity.title }}</p>
-                <p class="text-[10px] text-slate-400 truncate">{{ activity.time|timesince }} avval • {{ activity.desc }}</p>
-            </div>
-            
-            {% if activity.amount %}
+        <div class="flex items-center justify-between mb-4 px-2">
+            <h2 class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                So'nggi harakatlar
+            </h2>
+            <a class="text-xs font-bold text-primary hover:underline" href="{% url 'monitoring_page' %}">Barchasi</a>
+        </div>
+
+        <div class="space-y-3">
+            {% for activity in recent_activities %}
+            <div
+                class="bg-white dark:bg-slate-800/30 p-4 rounded-xl border border-slate-100 dark:border-slate-700/50 flex items-center gap-4 transition-transform active:scale-[0.98]">
+
+                <div
+                    class="size-10 rounded-lg {{ activity.bg_color }} {{ activity.text_color }} flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-xl">{{ activity.icon }}</span>
+                </div>
+
+                <div class="flex-1 truncate">
+                    <p class="text-sm font-bold truncate">{{ activity.title }}</p>
+                    <p class="text-[10px] text-slate-400 truncate">{{ activity.time|timesince }} avval • {{
+                        activity.desc }}</p>
+                </div>
+
+                {% if activity.amount %}
                 <p class="text-sm font-bold {{ activity.text_color }} shrink-0">{{ activity.amount }}</p>
-            {% else %}
+                {% else %}
                 <span class="material-symbols-outlined text-slate-400 text-lg shrink-0">chevron_right</span>
-            {% endif %}
-            
+                {% endif %}
+
+            </div>
+            {% empty %}
+            <div
+                class="text-center py-6 text-slate-400 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl">
+                <span class="material-symbols-outlined text-3xl mb-1 opacity-50">history</span>
+                <p class="text-xs font-medium">Hozircha harakatlar yo'q</p>
+            </div>
+            {% endfor %}
         </div>
-        {% empty %}
-        <div class="text-center py-6 text-slate-400 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl">
-            <span class="material-symbols-outlined text-3xl mb-1 opacity-50">history</span>
-            <p class="text-xs font-medium">Hozircha harakatlar yo'q</p>
-        </div>
-        {% endfor %}
     </div>
-</div>
     </main>
     <script>
         const chartLabels = {{ labels| safe }};
